@@ -1,0 +1,44 @@
+[project]
+name = "hunt-droid-mobile-mcp"
+version = "0.1.0"
+description = "Mobile MCP server — 'Playwright for mobile': drive a real Android app, capture its API traffic, and test its attack surface via Model Context Protocol tools."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    # MCP server + HTTP.
+    "mcp>=1.2",
+    "httpx>=0.27",
+    "pydantic>=2.0",
+    "PyYAML>=6.0",
+    # Device actions are wrapped as langchain tools (explorer/mobile_tools.py).
+    "langchain-core>=1.0,<2.0",
+    # Device-driving layer. MobileRun's tool/UI source is VENDORED into this repo as the
+    # top-level `mobilerun/` package; these are its runtime deps + the pip-only driver.
+    "mobilerun-core-local>=0.3.1",
+    "mobilerun-sdk>=3.2.0",
+    "async_adbutils",
+    "llama-index==0.14.4",
+    "llama-index-workflows>=2.16.0,<3.0.0",
+    "llama-index-llms-openai-like>=0.6.0",
+    "aiofiles>=25.1.0",
+    # Traffic capture + SSL-pinning bypass.
+    "mitmproxy>=10.0",
+    "frida>=16.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mamtamobile-mcp = "mamtamobile.mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mamtamobile*", "mobilerun*"]
+
+[tool.setuptools.package-data]
+"mamtamobile" = ["instrument/*.js"]
